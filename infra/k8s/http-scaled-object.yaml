@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: innovative-booth-dacd24cc32-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-f5cf3b-coll-126bb809897b4548a6c09deb1cd68078/ # e.g. /infallible-naveen-... innovative-booth-dacd24cc32/
+  scaleTargetRef:
+    name: innovative-booth-dacd24cc32-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: innovative-booth-dacd24cc32-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
